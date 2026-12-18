@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-12-18T14:35:12Z",
+  "generated_at_utc": "2026-12-18T22:13:09Z",
   "upstream_repository": "https://github.com/Goldbach-Proofs/goldbach-proofs",
   "lean_toolchain": "leanprover/lean4:v4.36.0",
   "mathlib_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
   "inclusion_policy": "Strictly state == 'accepted' with non-null upstream published_sha on main",
   "summary": {
-    "accepted_theorem_count": 4,
-    "total_lean_files": 457,
-    "total_lean_bytes": 38192572,
-    "total_points": 5284
+    "accepted_theorem_count": 5,
+    "total_lean_files": 465,
+    "total_lean_bytes": 38709732,
+    "total_points": 6336
   },
   "verified_theorems": [
     {
@@ -111,6 +111,33 @@
         "peak_memory": "16.21GiB"
       },
       "ci_summary": "[LECK] ACCEPTED Conjectures.MathEncyclopedia.KakeyaAllDimensions (4j/1t, backoffs=0) wall=977.92s peak=16.21GiB axioms=['Classical.choice', 'Quot.sound', 'propext']"
+    },
+    {
+      "gap": "L-brownian-buried-points-frozen-targets",
+      "problem": "brownian-buried-points",
+      "module": "Conjectures.BrownianBuriedPoints.FrozenTargets",
+      "entry_file": "lean/Conjectures/BrownianBuriedPoints/FrozenTargets.lean",
+      "file_count": 8,
+      "total_bytes": 517160,
+      "bundle_sha256": "49b44f34b2fff87412851f82a891504ab5188e58271899ce3f326d55aa6f7373",
+      "points": 1052,
+      "submission_id": "d7d4e55e3851b2a725c9c6c5ca3eff48e1cbed03",
+      "published_sha": "691065e49c1291bd9dcf2167dbfa0e8fdde4711b",
+      "upstream_commit_url": "https://github.com/Goldbach-Proofs/goldbach-proofs/commit/691065e49c1291bd9dcf2167dbfa0e8fdde4711b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compile_profile": {
+        "toolchain": "leanprover/lean4:v4.36.0",
+        "schedule": "4j/1t, backoffs=0",
+        "compile_wall_time": "62.59s",
+        "compile_peak_memory": "2.58GiB",
+        "wall_time": "29.88s",
+        "peak_memory": "7.82GiB"
+      },
+      "ci_summary": "[PHASE] COMPILED 8/8 modules in 62.59s (peak=2.58GiB); [LECK] ACCEPTED Conjectures.BrownianBuriedPoints.FrozenTargets (4j/1t, backoffs=0) wall=29.88s peak=7.82GiB axioms=['Classical.choice', 'Quot.sound', 'propext']"
     }
   ]
 }
