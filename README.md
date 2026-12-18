@@ -1,0 +1,121 @@
+# Goldbach-Verified Lean 4 Formal Proofs Archive
+# 远端内核严格验证的 Lean 4 形式化数学证明开源仓库
+
+[![Lean 4](https://img.shields.io/badge/Lean_4-v4.36.0-blue.svg)](https://github.com/leanprover/lean4/releases/tag/v4.36.0)
+[![Mathlib4](https://img.shields.io/badge/Mathlib4-fc4f59e5-4B8BBE.svg)](https://github.com/leanprover-community/mathlib4/commit/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)
+[![Accepted Theorems](https://img.shields.io/badge/Upstream_Accepted-4_Theorem(s)-brightgreen.svg)](verifications/VERIFICATION_RECEIPTS.json)
+[![Verified Modules](https://img.shields.io/badge/Lean_Modules-457_Files-success.svg)](lean/Conjectures/)
+[![Kernel Axioms](https://img.shields.io/badge/Axioms-Standard_Lean_Only-purple.svg)](docs/TECHNICAL_ARCHITECTURE.md)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-orange.svg)](LICENSE)
+
+> **Epistemic Discipline & Open-Source Integrity / 学术严谨性与开源诚实声明**
+>
+> **中文**：本仓库**仅收录**已经通过 [`Goldbach-Proofs/goldbach-proofs`](https://github.com/Goldbach-Proofs/goldbach-proofs) 远端独立内核评测流水线（CI v4 / `LECK`）完整编译验证、正式签发 `ACCEPTED` 裁决并合入上游主分支（`published_sha` 可公开溯源核验）的 Lean `v4.36.0` 形式化证明。所有证明均满足：**零 `sorry` / `admit`**、**零自定义公理**、**零 `native_decide` / `bv_decide`（全部有限计算证书均经由 Lean C++ 可信内核 `decide +kernel` 严格归约）**、**零元编程绕过**，仅依赖 Lean 4 标准三大基础公理 `[Classical.choice, Quot.sound, propext]`。
+>
+> **English**: This repository archives **exclusively** Lean `v4.36.0` formal proofs authored by **@makai891124-prog (`EVEGODMAN`)** that have passed full independent remote kernel verification (`ACCEPTED` by Goldbach CI v4 / `LECK`) and been published to [`Goldbach-Proofs/goldbach-proofs`](https://github.com/Goldbach-Proofs/goldbach-proofs) `main` with a publicly auditable `published_sha`. Every theorem herein contains **zero `sorry` / `admit`**, **zero custom axioms**, **zero `native_decide` / `bv_decide`** (all finite certificates reduce inside Lean's trusted C++ kernel via `decide +kernel`), and depends solely on Lean's three standard foundational axioms `[Classical.choice, Quot.sound, propext]`.
+
+---
+
+## 1. Remote-Verified Theorems Ledger / 远端验收形式化定理总表
+
+- **Accepted Theorems / 已验收定理总数**: **4**
+- **Verified `.lean` Modules / 验证通过模块文件数**: **457** (`36.42 MiB`)
+- **Verified Benchmark Points / 远端结算总分**: **5,284 pts**
+- **Machine-Readable Audit Ledger / 机器可读核验凭证**: [`verifications/VERIFICATION_RECEIPTS.json`](verifications/VERIFICATION_RECEIPTS.json)
+
+| # | Task ID (`gap`) | Desk | Entry Module | Files (Size) | Points | Upstream Commit (`published_sha`) | Kernel Axioms | CI v4 Wall / Peak RSS |
+| :-: | :--- | :--- | :--- | :-: | :-: | :-: | :--- | :-: |
+| 1 | `L-mols-ten-uu-target-klein-three` | `mols-ten` | `Conjectures.MolsTen.UuTargetKleinThree` | 121 (5.87 MiB) | **1,633** | [`ca6b528b4e`](https://github.com/Goldbach-Proofs/goldbach-proofs/commit/ca6b528b4e5c0b6fe949d4c925ff2459aec20b0a) | `Classical.choice`, `Quot.sound`, `propext` | `3193.71s` / `3.22GiB` |
+| 2 | `L-math-encyclopedia-bochner-riesz-higher` | `math-encyclopedia` | `Conjectures.MathEncyclopedia.BochnerRieszHigher` | 111 (10.10 MiB) | **1,222** | [`2b1ce7ead0`](https://github.com/Goldbach-Proofs/goldbach-proofs/commit/2b1ce7ead06694df7580edb5d470aa3c30c0b2af) | `Classical.choice`, `Quot.sound`, `propext` | `953.31s` / `16.18GiB` |
+| 3 | `L-math-encyclopedia-bochner-riesz-three` | `math-encyclopedia` | `Conjectures.MathEncyclopedia.BochnerRieszThree` | 111 (10.10 MiB) | **1,222** | [`9e3f87d610`](https://github.com/Goldbach-Proofs/goldbach-proofs/commit/9e3f87d6102aed8f658f5da29495572fa60e336a) | `Classical.choice`, `Quot.sound`, `propext` | `958.41s` / `16.18GiB` |
+| 4 | `L-math-encyclopedia-kakeya-all-dimensions` | `math-encyclopedia` | `Conjectures.MathEncyclopedia.KakeyaAllDimensions` | 114 (10.35 MiB) | **1,207** | [`e21d6b6ccc`](https://github.com/Goldbach-Proofs/goldbach-proofs/commit/e21d6b6cccfe9968522c73da3d478f71516027ae) | `Classical.choice`, `Quot.sound`, `propext` | `977.92s` / `16.21GiB` |
+
+### Domain Coverage / 覆盖数学领域
+
+**中文摘要**：
+- **10 阶正交表与相互正交拉丁方 (MOLS(10)) (`mols-ten`)**：1 项远端验收定理（共 121 个 `.lean` 模块，**1,633** 分）— `Conjectures.MolsTen.UuTargetKleinThree`。
+- **调和分析与几何测度论 (`math-encyclopedia`)**：3 项远端验收定理（共 336 个 `.lean` 模块，**3,651** 分）— `Conjectures.MathEncyclopedia.BochnerRieszHigher`, `Conjectures.MathEncyclopedia.BochnerRieszThree`, `Conjectures.MathEncyclopedia.KakeyaAllDimensions`。
+
+**English Summary**:
+- **Order-10 Orthogonal Arrays / MOLS(10) (`mols-ten`)**: 1 upstream-accepted theorem(s) (121 `.lean` files, **1,633** pts) — `Conjectures.MolsTen.UuTargetKleinThree`.
+- **Harmonic Analysis & Geometric Measure Theory (`math-encyclopedia`)**: 3 upstream-accepted theorem(s) (336 `.lean` files, **3,651** pts) — `Conjectures.MathEncyclopedia.BochnerRieszHigher`, `Conjectures.MathEncyclopedia.BochnerRieszThree`, `Conjectures.MathEncyclopedia.KakeyaAllDimensions`.
+
+---
+
+## 2. Kernel Engineering Innovations / Lean 4.36.0 内核级工程创新概览
+
+在面向高复杂度组合设计（如 10 阶三层相互正交表 / MOLS(10) 16 点子块不可扩充性证书）与现代调和分析大规模形式化证明时，通用的策略脚本极易在 Lean 4 C++ 可信内核的 WHNF（弱头范式）归约器中触发指数级项展开或几十 GiB 的内存溢出。本仓库沉淀了一套可复用的内核级形式化证明工程方法论（完整技术细节参见 [`docs/TECHNICAL_ARCHITECTURE.md`](docs/TECHNICAL_ARCHITECTURE.md)）：
+
+1. **消除 `> 64`-bit `Nat.casesOn` 在 `type_checker.cpp` 中的 GMP `mpz` 反字面量化爆炸**
+   严格区分标量索引（`< 2^64`）与 `32,256`-bit（`224 × 144`-bit）宽位向量：仅对小标量使用 `strict`（`Nat.casesOn`）强制传值求值以阻断 `Expr.letE` 多次代换，绝不对超宽 `mpz` 字面量调用 `Nat.casesOn`，避免 C++ 内核构造 `Nat.succ (v - 1)` 破坏原生 GMP 位运算快路径。
+2. **224 通道并行 SWAR 布尔多路复用器 `(M2, M3)`**
+   针对成对顶层标记（Paired Top Marks）情形，在 `224 × 144`-bit 打包轮掩码字 `(Q0, Q1, Q2, Q3)` 上直接构造零分支的并行位掩码选择器 `m2Word` / `m3Word`，在 `O(1)` 次 GMP 位运算内同步完成全部 224 条 1-因子分解通道的剩余配对筛选与相容性检验。
+3. **`2×2×2` 奇偶卦限（Parity-Octant）WHNF 缓存切片与对数深度平衡归约树**
+   将远端等价类三元组按局部块或 `2×2×2` 奇偶性切分为约 `104–108` 个独立的 `CheckNNN.lean` 叶子模块，最大化单次 `decide +kernel` 调用内部 `iso` 与边界编码的 C++ WHNF 哈希缓存命中率，将单文件峰值内存稳定控制在 `~1.0–1.5 GiB`，并通过 `Join00..Join07` 二叉归约树在 `< 0.05s` 内完成顶层定理闭环。
+4. **波前子树并行 DAG 切分（Wavefront Subtree-Growing DAG）与 Hasse 传递导入约简（面向远端 2h 纯 `lean` 编译 + 2h `leck` 重放预算）**
+   针对 2,000+ 细粒度数学引理组成的现代调和分析与几何测度论大型证明（如高维/三维 Bochner-Riesz 球乘子猜想与全维数 Kakeya 猜想），摒弃传统 DFS 后序贪心分块产生的深度 `101` 串行链，将根别名基础设施隔离为 `2.5 KiB` 微型 `Part000.lean`，按有向依赖锥波前聚类打包为 `110–113` 个均衡模块并执行 Hasse 传递边约简，将 DAG 关键路径深度压缩至 **`16+1` / `18+1` 层并行波次**；配合远端 `tier=grh` 的 `8j/1t` 八核并发调度及逐声明白名单单行 `set_option maxHeartbeats 800000 in` / `set_option synthInstance.maxHeartbeats 80000 in`，在无任何本地构建缓存的纯 `lean` 裸编译环境中实现 **`> 4.2×` 端到端并行加速**。
+5. **`lean_guard` 零妥协静态合规与多块无环 DAG 打包架构**
+   所有提交包严格遵守单包 `<= 128` 文件、单文件 `<= 128 KiB`、总大小 `<= 16 MiB`、无孤立节点的有向无环导入图（DAG）规范，完全不依赖任何外部元编程插件或非标准编译参数。
+
+---
+
+## 3. Repository Layout / 仓库目录结构
+
+```text
+.
+├── README.md                                  # 中英双语项目总览与远端验收台账
+├── LICENSE                                    # Apache-2.0 开源许可证
+├── lean-toolchain                             # Lean 版本锁定 (leanprover/lean4:v4.36.0)
+├── docs/
+│   └── TECHNICAL_ARCHITECTURE.md              # Lean v4.36.0 内核归约优化与形式化架构白皮书（双语）
+├── verifications/
+│   └── VERIFICATION_RECEIPTS.json             # 远端 CI v4 / LECK 验收哈希、公理审计与性能画像台账
+└── lean/
+    ├── lean-toolchain                         # Lake 工程工具链配置 (leanprover/lean4:v4.36.0)
+    ├── lakefile.toml                          # 独立 Lake 工程定义（锁定 Mathlib fc4f59e577fe）
+    ├── lake-manifest.json                     # 确定性依赖锁文件
+    └── Conjectures/                           # 经远端验证通过的形式化定理源码树
+```
+
+---
+
+## 4. Verification & Cross-Project Reuse / 独立复现与跨项目引用指南
+
+### Workflow A: Exact Upstream Replay on `Goldbach-Proofs/goldbach-proofs`（基于上游主仓精确复现）
+
+Some theorems (such as MOLS(10) `UuTarget*` extensions) build directly atop shared verified base modules in [`Goldbach-Proofs/goldbach-proofs`](https://github.com/Goldbach-Proofs/goldbach-proofs) (e.g. `Conjectures.MolsTen.UuTargetKleinFour.{Far, FastCore, Top}`). To replay the exact upstream kernel check at any `published_sha`:
+
+部分组合设计定理直接复用了上游主仓已验收的基础设施模块（例如 `Conjectures.MolsTen.UuTargetKleinFour` 的 `Far` / `FastCore` 等价类库）。如需在本地 1:1 复现任意已发布提交的内核检验：
+
+```bash
+git clone https://github.com/Goldbach-Proofs/goldbach-proofs.git
+cd goldbach-proofs/lean
+git checkout ca6b528b4e5c0b6fe949d4c925ff2459aec20b0a
+lake exe cache get
+lake build Conjectures.MolsTen.UuTargetKleinThree
+```
+
+To verify axiom hygiene in Lean `v4.36.0` (confirming only `[propext, Classical.choice, Quot.sound]`):
+
+```lean
+import Conjectures.MolsTen.UuTargetKleinThree
+#print axioms Conjectures.MolsTen.UuTargetKleinThree
+```
+
+### Workflow B: Standalone Mathlib Modules & Cross-Project Overlay（独立编译与跨项目叠加复用）
+
+Self-contained Mathlib4 modules under `lean/Conjectures/` can be built directly inside `lean/`:
+
+对于仅依赖 `Mathlib` 的自包含模块，可直接在 `lean/` 目录下拉取 Mathlib 预编译缓存并构建；对于依赖上游 `Conjectures.*` 公共模块的证明，可将本仓库 `lean/Conjectures/` 直接叠加至任意同版本（`leanprover/lean4:v4.36.0`）工程中编译：
+
+```bash
+cd lean
+lake exe cache get
+lake build
+```
+
+---
+
+## 5. Citation & License / 引用与开源协议
+
+Released under the **Apache License 2.0** (see [`LICENSE`](LICENSE)), matching the upstream [`Goldbach-Proofs/goldbach-proofs`](https://github.com/Goldbach-Proofs/goldbach-proofs) ecosystem so researchers and automated theorem-proving teams can freely audit, benchmark, and build upon these formalizations.

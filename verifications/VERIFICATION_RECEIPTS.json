@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-18T14:35:12Z",
+  "upstream_repository": "https://github.com/Goldbach-Proofs/goldbach-proofs",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "inclusion_policy": "Strictly state == 'accepted' with non-null upstream published_sha on main",
+  "summary": {
+    "accepted_theorem_count": 4,
+    "total_lean_files": 457,
+    "total_lean_bytes": 38192572,
+    "total_points": 5284
+  },
+  "verified_theorems": [
+    {
+      "gap": "L-mols-ten-uu-target-klein-three",
+      "problem": "mols-ten",
+      "module": "Conjectures.MolsTen.UuTargetKleinThree",
+      "entry_file": "lean/Conjectures/MolsTen/UuTargetKleinThree.lean",
+      "file_count": 121,
+      "total_bytes": 6152199,
+      "bundle_sha256": "bced19bec799f6d187169bab9e09be871d528ff18cfd2ca0961ed5f3494ca7d0",
+      "points": 1633,
+      "submission_id": "794ddd0f59466cb7c1915d5a367c41e23469decf",
+      "published_sha": "ca6b528b4e5c0b6fe949d4c925ff2459aec20b0a",
+      "upstream_commit_url": "https://github.com/Goldbach-Proofs/goldbach-proofs/commit/ca6b528b4e5c0b6fe949d4c925ff2459aec20b0a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compile_profile": {
+        "toolchain": "leanprover/lean4:v4.36.0",
+        "schedule": "4j/1t, backoffs=0",
+        "wall_time": "3193.71s",
+        "peak_memory": "3.22GiB (ram=3.22+zram=0.63)"
+      },
+      "ci_summary": "[LECK] ACCEPTED Conjectures.MolsTen.UuTargetKleinThree (4j/1t, backoffs=0) wall=3193.71s peak=3.22GiB (ram=3.22+zram=0.63) axioms=['Classical.choice', 'Quot.sound', 'propext']"
+    },
+    {
+      "gap": "L-math-encyclopedia-bochner-riesz-higher",
+      "problem": "math-encyclopedia",
+      "module": "Conjectures.MathEncyclopedia.BochnerRieszHigher",
+      "entry_file": "lean/Conjectures/MathEncyclopedia/BochnerRieszHigher.lean",
+      "file_count": 111,
+      "total_bytes": 10593042,
+      "bundle_sha256": "e35593d3674990d936688b6ff7c7af3bd536a7e4708ab0f825b068fe575cb413",
+      "points": 1222,
+      "submission_id": "2f5e9d5a7c83701ebc22c81ade97e84596b5ce1b",
+      "published_sha": "2b1ce7ead06694df7580edb5d470aa3c30c0b2af",
+      "upstream_commit_url": "https://github.com/Goldbach-Proofs/goldbach-proofs/commit/2b1ce7ead06694df7580edb5d470aa3c30c0b2af",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compile_profile": {
+        "toolchain": "leanprover/lean4:v4.36.0",
+        "schedule": "4j/1t, backoffs=0",
+        "wall_time": "953.31s",
+        "peak_memory": "16.18GiB"
+      },
+      "ci_summary": "[LECK] ACCEPTED Conjectures.MathEncyclopedia.BochnerRieszHigher (4j/1t, backoffs=0) wall=953.31s peak=16.18GiB axioms=['Classical.choice', 'Quot.sound', 'propext']"
+    },
+    {
+      "gap": "L-math-encyclopedia-bochner-riesz-three",
+      "problem": "math-encyclopedia",
+      "module": "Conjectures.MathEncyclopedia.BochnerRieszThree",
+      "entry_file": "lean/Conjectures/MathEncyclopedia/BochnerRieszThree.lean",
+      "file_count": 111,
+      "total_bytes": 10592599,
+      "bundle_sha256": "b3617f206b4571a9d37720ec0fbaca126674fdf8e23fa3e6df1eee5cf1d1e4e6",
+      "points": 1222,
+      "submission_id": "1ca36bb00febfc95f9cf80978596c63571bd5008",
+      "published_sha": "9e3f87d6102aed8f658f5da29495572fa60e336a",
+      "upstream_commit_url": "https://github.com/Goldbach-Proofs/goldbach-proofs/commit/9e3f87d6102aed8f658f5da29495572fa60e336a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compile_profile": {
+        "toolchain": "leanprover/lean4:v4.36.0",
+        "schedule": "4j/1t, backoffs=0",
+        "wall_time": "958.41s",
+        "peak_memory": "16.18GiB"
+      },
+      "ci_summary": "[LECK] ACCEPTED Conjectures.MathEncyclopedia.BochnerRieszThree (4j/1t, backoffs=0) wall=958.41s peak=16.18GiB axioms=['Classical.choice', 'Quot.sound', 'propext']"
+    },
+    {
+      "gap": "L-math-encyclopedia-kakeya-all-dimensions",
+      "problem": "math-encyclopedia",
+      "module": "Conjectures.MathEncyclopedia.KakeyaAllDimensions",
+      "entry_file": "lean/Conjectures/MathEncyclopedia/KakeyaAllDimensions.lean",
+      "file_count": 114,
+      "total_bytes": 10854732,
+      "bundle_sha256": "b4b40db8941780a8167a3ba9ee86a6d16bf44f855a71e1aa7469c63fa80283b4",
+      "points": 1207,
+      "submission_id": "64b57e2d48f847c15c92eb87e8b24dc220f52c4d",
+      "published_sha": "e21d6b6cccfe9968522c73da3d478f71516027ae",
+      "upstream_commit_url": "https://github.com/Goldbach-Proofs/goldbach-proofs/commit/e21d6b6cccfe9968522c73da3d478f71516027ae",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compile_profile": {
+        "toolchain": "leanprover/lean4:v4.36.0",
+        "schedule": "4j/1t, backoffs=0",
+        "wall_time": "977.92s",
+        "peak_memory": "16.21GiB"
+      },
+      "ci_summary": "[LECK] ACCEPTED Conjectures.MathEncyclopedia.KakeyaAllDimensions (4j/1t, backoffs=0) wall=977.92s peak=16.21GiB axioms=['Classical.choice', 'Quot.sound', 'propext']"
+    }
+  ]
+}
