@@ -56,6 +56,8 @@
    针对 2,000+ 细粒度数学引理组成的现代调和分析与几何测度论大型证明（如高维/三维 Bochner-Riesz 球乘子猜想与全维数 Kakeya 猜想），摒弃传统 DFS 后序贪心分块产生的深度 `101` 串行链，将根别名基础设施隔离为 `2.5 KiB` 微型 `Part000.lean`，按有向依赖锥波前聚类打包为 `110–113` 个均衡模块并执行 Hasse 传递边约简，将 DAG 关键路径深度压缩至 **`16+1` / `18+1` 层并行波次**；配合远端 `tier=grh` 的 `8j/1t` 八核并发调度及逐声明白名单单行 `set_option maxHeartbeats 800000 in` / `set_option synthInstance.maxHeartbeats 80000 in`，在无任何本地构建缓存的纯 `lean` 裸编译环境中实现 **`> 4.2×` 端到端并行加速**。
 5. **`lean_guard` 零妥协静态合规与多块无环 DAG 打包架构**
    所有提交包严格遵守单包 `<= 128` 文件、单文件 `<= 128 KiB`、总大小 `<= 16 MiB`、无孤立节点的有向无环导入图（DAG）规范，完全不依赖任何外部元编程插件或非标准编译参数。
+6. **远端 CI v4 超时取证、`TURBO-DAG v4` 两级并行重放优化与开源 CLI 诊断工具**
+   针对远端纯 `lean` 编译（`120/180 min`）与 `leck` 内核重放（`120/180 min`）时间红线，本仓库配套开源了零依赖自动化诊断与波次优化工具 [`tools/goldbach_ci_optimizer.py`](tools/goldbach_ci_optimizer.py) 及完整实测白皮书 [`docs/TIMEOUT_FORENSICS_AND_PARALLEL_OPTIMIZATION.md`](docs/TIMEOUT_FORENSICS_AND_PARALLEL_OPTIMIZATION.md)——涵盖 4 乘数 `hitMaskMul1` + `separateTop` + 惰性 `feasibleC`（实测纯 `lean.exe` 单核提速 **`1.824×`**，`317.96s → 174.36s`，7 条代数可靠性定理纯标准公理验证）、全局极小极大 `lcm(8,4)=8` 波次均衡（峰值长尾桶压降 **`29.4%–38.4%`**），以及实测 `leck` 两级并行重放发现（100% 扁平 `lvl0=1.00` 叶子配合 `-j 2 -t 2` 以 **`63.01s`** 净重放时间领先同 4 核 `-j 4 -t 1` 的 `88.69s` 达 **`1.408×`**，同时内存减半且热环境复用导入耗时仅 `0.02s`）。
 
 ---
 
@@ -67,7 +69,10 @@
 ├── LICENSE                                    # Apache-2.0 开源许可证
 ├── lean-toolchain                             # Lean 版本锁定 (leanprover/lean4:v4.36.0)
 ├── docs/
-│   └── TECHNICAL_ARCHITECTURE.md              # Lean v4.36.0 内核归约优化与形式化架构白皮书（双语）
+│   ├── TECHNICAL_ARCHITECTURE.md                      # Lean v4.36.0 内核归约优化与形式化架构白皮书（双语）
+│   └── TIMEOUT_FORENSICS_AND_PARALLEL_OPTIMIZATION.md # 远端 CI v4 超时取证、TURBO-DAG v4 与并行编译/重放实测白皮书
+├── tools/
+│   └── goldbach_ci_optimizer.py                       # 零依赖 DAG 审计、波次极小极大均衡与 --compile-profile 优化器
 ├── verifications/
 │   └── VERIFICATION_RECEIPTS.json             # 远端 CI v4 / LECK 验收哈希、公理审计与性能画像台账
 └── lean/
