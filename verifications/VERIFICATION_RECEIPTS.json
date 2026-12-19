@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-12-19T01:19:33Z",
+  "generated_at_utc": "2026-12-19T03:20:07Z",
   "upstream_repository": "https://github.com/Goldbach-Proofs/goldbach-proofs",
   "lean_toolchain": "leanprover/lean4:v4.36.0",
   "mathlib_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
   "inclusion_policy": "Strictly state == 'accepted' with non-null upstream published_sha on main",
   "summary": {
-    "accepted_theorem_count": 6,
-    "total_lean_files": 494,
-    "total_lean_bytes": 40371488,
-    "total_points": 7816
+    "accepted_theorem_count": 7,
+    "total_lean_files": 505,
+    "total_lean_bytes": 40940437,
+    "total_points": 9311
   },
   "verified_theorems": [
     {
@@ -165,6 +165,34 @@
         "peak_memory": "2.52GiB"
       },
       "ci_summary": "[PHASE] COMPILED 29/29 modules in 213.99s (peak=1.45GiB); [LECK] ACCEPTED Conjectures.MathEncyclopedia.CuboidPolynomialTwo (4j/1t, backoffs=0) wall=36.51s peak=2.52GiB axioms=['Classical.choice', 'Quot.sound', 'propext']"
+    },
+    {
+      "gap": "L-math-encyclopedia-weak-f-regular-localization",
+      "kind": "refute",
+      "problem": "math-encyclopedia",
+      "module": "Conjectures.Cuts.Refute1c83ec0f1012b38d0190a112",
+      "entry_file": "lean/Conjectures/Cuts/Refute1c83ec0f1012b38d0190a112.lean",
+      "file_count": 11,
+      "total_bytes": 568949,
+      "bundle_sha256": "c692f538a9e076be24a8cf872a7521868779af962cc57f31cdde8b036b9716b0",
+      "points": 1495,
+      "submission_id": "af1e476051cbddab4205e357d83229375f940653",
+      "published_sha": "e618ad07b8cba936efe988e24b4e871db893b7db",
+      "upstream_commit_url": "https://github.com/Goldbach-Proofs/goldbach-proofs/commit/e618ad07b8cba936efe988e24b4e871db893b7db",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compile_profile": {
+        "toolchain": "leanprover/lean4:v4.36.0",
+        "schedule": "4j/1t, backoffs=0",
+        "compile_wall_time": "185.89s",
+        "compile_peak_memory": "1.44GiB",
+        "wall_time": "552.93s",
+        "peak_memory": "4.05GiB (ram=4.04+zram=1.30)"
+      },
+      "ci_summary": "[PHASE] COMPILED 11/11 modules in 185.89s (peak=1.44GiB); [LECK] ACCEPTED Conjectures.Cuts.Refute1c83ec0f1012b38d0190a112 (4j/1t, backoffs=0) wall=552.93s peak=4.05GiB (ram=4.04+zram=1.30) axioms=['Classical.choice', 'Quot.sound', 'propext']"
     }
   ]
 }
