@@ -3,8 +3,8 @@
 
 [![Lean 4](https://img.shields.io/badge/Lean_4-v4.36.0-blue.svg)](https://github.com/leanprover/lean4/releases/tag/v4.36.0)
 [![Mathlib4](https://img.shields.io/badge/Mathlib4-fc4f59e5-4B8BBE.svg)](https://github.com/leanprover-community/mathlib4/commit/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)
-[![Accepted Theorems](https://img.shields.io/badge/Upstream_Accepted-7_Theorem(s)-brightgreen.svg)](verifications/VERIFICATION_RECEIPTS.json)
-[![Verified Modules](https://img.shields.io/badge/Lean_Modules-505_Files-success.svg)](lean/Conjectures/)
+[![Accepted Theorems](https://img.shields.io/badge/Upstream_Accepted-8_Theorem(s)-brightgreen.svg)](verifications/VERIFICATION_RECEIPTS.json)
+[![Verified Modules](https://img.shields.io/badge/Lean_Modules-506_Files-success.svg)](lean/Conjectures/)
 [![Kernel Axioms](https://img.shields.io/badge/Axioms-Standard_Lean_Only-purple.svg)](docs/TECHNICAL_ARCHITECTURE.md)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-orange.svg)](LICENSE)
 
@@ -18,9 +18,9 @@
 
 ## 1. Remote-Verified Theorems Ledger / 远端验收形式化定理总表
 
-- **Accepted Theorems / 已验收定理总数**: **7**
-- **Verified `.lean` Modules / 验证通过模块文件数**: **505** (`39.04 MiB`)
-- **Verified Benchmark Points / 远端结算总分**: **9,311 pts**
+- **Accepted Theorems / 已验收定理总数**: **8**
+- **Verified `.lean` Modules / 验证通过模块文件数**: **506** (`39.15 MiB`)
+- **Verified Benchmark Points / 远端结算总分**: **10,663 pts**
 - **Machine-Readable Audit Ledger / 机器可读核验凭证**: [`verifications/VERIFICATION_RECEIPTS.json`](verifications/VERIFICATION_RECEIPTS.json)
 
 | # | Task ID (`gap`) | Desk | Entry Module | Files (Size) | Points | Upstream Commit (`published_sha`) | Kernel Axioms | CI v4 Wall / Peak RSS |
@@ -32,6 +32,7 @@
 | 5 | `L-brownian-buried-points-frozen-targets` | `brownian-buried-points` | `Conjectures.BrownianBuriedPoints.FrozenTargets` | 8 (0.49 MiB) | **1,052** | [`691065e49c`](https://github.com/Goldbach-Proofs/goldbach-proofs/commit/691065e49c1291bd9dcf2167dbfa0e8fdde4711b) | `Classical.choice`, `Quot.sound`, `propext` | `62.59s compile + 29.88s replay` / `7.82GiB` |
 | 6 | `L-math-encyclopedia-cuboid-polynomial-two` | `math-encyclopedia` | `Conjectures.MathEncyclopedia.CuboidPolynomialTwo` | 29 (1.59 MiB) | **1,480** | [`9a63ad8107`](https://github.com/Goldbach-Proofs/goldbach-proofs/commit/9a63ad81071966b5bdbeba815a8e459ead16ba72) | `Classical.choice`, `Quot.sound`, `propext` | `213.99s compile + 36.51s replay` / `2.52GiB` |
 | 7 | `L-math-encyclopedia-weak-f-regular-localization` (`refute`) | `math-encyclopedia` | `Conjectures.Cuts.Refute1c83ec0f1012b38d0190a112` | 11 (0.54 MiB) | **1,495** | [`e618ad07b8`](https://github.com/Goldbach-Proofs/goldbach-proofs/commit/e618ad07b8cba936efe988e24b4e871db893b7db) | `Classical.choice`, `Quot.sound`, `propext` | `185.89s compile + 552.93s replay` / `4.05GiB` |
+| 8 | `L-triangle-log-saving-lx3` | `triangle-log-saving` | `Conjectures.TriangleLogSaving.Lx3` | 1 (0.11 MiB) | **1,352** | [`278b03065f`](https://github.com/Goldbach-Proofs/goldbach-proofs/commit/278b03065f510448fd7f85177b9ff8d00fc45508) | `Classical.choice`, `Quot.sound`, `propext` | `38.26s compile + 22.88s replay` / `1.26GiB` |
 
 ### Domain Coverage / 覆盖数学领域
 
@@ -40,9 +41,11 @@
 - **调和分析与几何测度论 (`math-encyclopedia`)**：3 项远端验收定理（共 336 个 `.lean` 模块，**3,651** 分）— `Conjectures.MathEncyclopedia.BochnerRieszHigher`, `Conjectures.MathEncyclopedia.BochnerRieszThree`, `Conjectures.MathEncyclopedia.KakeyaAllDimensions`。
 - **交换代数与紧闭包理论（Hochster 问题 2：弱 $F$-正则局部化反例）(`math-encyclopedia`, `refute`)**：1 项远端验收反驳定理（共 11 个 `.lean` 模块 / 12,627 行，**1,495** 分，远端纯 `lean` 4 路并行编译仅 `185.89s` / 峰值 `1.44GiB` + `leck` 内核重放 `552.93s` / 峰值 `4.05GiB`）— `Conjectures.Cuts.Refute1c83ec0f1012b38d0190a112`（基于 CC BY 4.0 论文数学思想的原创特征 $p=2$ 形式化：在 $A = \mathbb{F}_2[t]_{(t)}$ 上构造 4 维局部 Noether 整环 $R = B_{\mathfrak m}$，借显式首一正规形投影、模 $t$ 置换矩阵、块三角 Vandermonde 插值多项式 $P_H$、显式 Frobenius 迹与 Krull 交定理证得 $R$ 上每个理想紧闭，同时通过无 GCD 侧边核逆与 $q$ 步下降证得 $X^2 \in (I R_t)^\ast \setminus I R_t$）。
 - **算术几何与代数数论（Sharipov 第二长方体多项式不可约性）(`math-encyclopedia`)**：1 项远端验收定理（共 29 个 `.lean` 模块 / 30,502 行，**1,480** 分，远端纯 `lean` 4 路并行编译仅 `213.99s` / 峰值 `1.45GiB` + `leck` 内核重放仅 `36.51s` / 峰值 `2.52GiB`）— `Conjectures.MathEncyclopedia.CuboidPolynomialTwo`（完全零 Magma、零外部公理自包含形式化：约化至亏格 2 曲线 $C$ 与亏格 5 曲线 $X$、四次域 $\mathbb{Q}[x]/(x^4+2x^3-1)$ PID 类数 1 与初等 2-Selmer 界、Kummer 曲面 8 次 Nullstellensatz 高度下降与 Mordell-Weil 有限生成、Cassels 核定理证明 $\operatorname{rank} J(\mathbb{Q})\le 1$，以及无奇点 3-进 Chabauty-Coleman 唯一性）。
+- **有限域函数域数论与编码覆盖（$\mathbb{F}_2[X]$ 单幂平移不可约覆盖密度 $> 1/3 + c$）(`triangle-log-saving`)**：1 项远端验收定理（单文件 `114 KiB` / `2,336` 行，**1,352** 分，远端纯 `lean` 编译仅 `38.26s` / 峰值 `1.24GiB` + `leck` 内核重放仅 `22.88s` / 内核 `2.56s` / 峰值 `1.26GiB`）— `Conjectures.TriangleLogSaving.Lx3`（通过补齐特征 2 等次 `Part63` `S86MovingEstimates (ZMod 2)` 一致孪生素数渐近（突破经典 $\theta=1/2$ 筛法 $\lambda=4 \Rightarrow 0.223 < 1/3$ 瓶颈达到 $\lambda = 1 + \varepsilon$），结合 `Lx2` 奇异级数周期均值界与 Cauchy–Schwarz 二阶矩证得覆盖密度严格超过 $7/12 = 1/3 + 1/4$）。
 - **平面布朗运动与随机拓扑 (`brownian-buried-points`)**：1 项远端验收定理（共 8 个 `.lean` 模块 / 9,568 行，**1,052** 分，远端纯 `lean` 并行编译仅 `62.59s` + `leck` 4 路重放仅 `29.88s`）— `Conjectures.BrownianBuriedPoints.FrozenTargets`（通过 4 波前沿并行 DAG 整合 Peano-Menger 弧分离、Borel 可测性、格子边界不可分与首击杀时 Wiener 香肠估界，证明单侧未触概率为 $O(r^2)$、双侧未触为 $o(r^2)$）。
 
 **English Summary**:
+- **Function-Field Number Theory & $\mathbb{F}_2[X]$ Covering (`triangle-log-saving`)**: 1 upstream-accepted theorem (single file `114 KiB` / `2,336` lines, **1,352** pts; remote compile `38.26s` / `1.24GiB` + `leck` replay `22.88s` / kernel `2.56s` / `1.26GiB`) — `Conjectures.TriangleLogSaving.Lx3` (closes equal-degree characteristic-2 `Part63` `S86MovingEstimates (ZMod 2)` uniform twin-prime asymptotic to beat the classical $\theta=1/2$ sieve wall and proves Hamming-distance-1 irreducible coverage density exceeds $7/12 = 1/3 + 1/4$ via Cauchy–Schwarz + singular-series mean).
 - **Order-10 Orthogonal Arrays / MOLS(10) (`mols-ten`)**: 1 upstream-accepted theorem(s) (121 `.lean` files, **1,633** pts) — `Conjectures.MolsTen.UuTargetKleinThree`.
 - **Harmonic Analysis & Geometric Measure Theory (`math-encyclopedia`)**: 3 upstream-accepted theorem(s) (336 `.lean` files, **3,651** pts) — `Conjectures.MathEncyclopedia.BochnerRieszHigher`, `Conjectures.MathEncyclopedia.BochnerRieszThree`, `Conjectures.MathEncyclopedia.KakeyaAllDimensions`.
 - **Commutative Algebra & Tight Closure (`math-encyclopedia`, `refute`)**: 1 upstream-accepted refutation (11 `.lean` files / 12,627 lines, **1,495** pts; remote 4-lane compile `185.89s` / `1.44GiB` + `leck` replay `552.93s` / `4.05GiB`) — `Conjectures.Cuts.Refute1c83ec0f1012b38d0190a112` (original characteristic-2 counterexample to localization of weak $F$-regularity / Hochster's Question 2, mathematically adapted from CC BY 4.0 English TeX sources).

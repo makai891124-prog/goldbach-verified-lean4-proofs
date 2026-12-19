@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-12-19T03:20:07Z",
+  "generated_at_utc": "2026-12-19T10:02:34Z",
   "upstream_repository": "https://github.com/Goldbach-Proofs/goldbach-proofs",
   "lean_toolchain": "leanprover/lean4:v4.36.0",
   "mathlib_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
   "inclusion_policy": "Strictly state == 'accepted' with non-null upstream published_sha on main",
   "summary": {
-    "accepted_theorem_count": 7,
-    "total_lean_files": 505,
-    "total_lean_bytes": 40940437,
-    "total_points": 9311
+    "accepted_theorem_count": 8,
+    "total_lean_files": 506,
+    "total_lean_bytes": 41054877,
+    "total_points": 10663
   },
   "verified_theorems": [
     {
@@ -193,6 +193,37 @@
         "peak_memory": "4.05GiB (ram=4.04+zram=1.30)"
       },
       "ci_summary": "[PHASE] COMPILED 11/11 modules in 185.89s (peak=1.44GiB); [LECK] ACCEPTED Conjectures.Cuts.Refute1c83ec0f1012b38d0190a112 (4j/1t, backoffs=0) wall=552.93s peak=4.05GiB (ram=4.04+zram=1.30) axioms=['Classical.choice', 'Quot.sound', 'propext']"
+    },
+    {
+      "gap": "L-triangle-log-saving-lx3",
+      "kind": "prove",
+      "problem": "triangle-log-saving",
+      "module": "Conjectures.TriangleLogSaving.Lx3",
+      "entry_file": "lean/Conjectures/TriangleLogSaving/Lx3.lean",
+      "file_count": 1,
+      "total_bytes": 114440,
+      "bundle_sha256": "57311cd1902cfefa5f35d16ed1eec5fb02d3b046f93eb057e4ad8036fe140bc6",
+      "points": 1352,
+      "submission_id": "be2574fb304694716199a8153df71ae0bcbe3a54",
+      "published_sha": "278b03065f510448fd7f85177b9ff8d00fc45508",
+      "upstream_commit_url": "https://github.com/Goldbach-Proofs/goldbach-proofs/commit/278b03065f510448fd7f85177b9ff8d00fc45508",
+      "run_id": 1797674395771632,
+      "verdict": "ACCEPTED",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compile_profile": {
+        "toolchain": "leanprover/lean4:v4.36.0",
+        "schedule": "1j/1t, backoffs=0",
+        "compile_wall_time": "38.26s",
+        "compile_peak_memory": "1.24GiB",
+        "wall_time": "22.88s",
+        "kernel_time": "2.56s",
+        "peak_memory": "1.26GiB"
+      },
+      "ci_summary": "[PHASE] COMPILED 1/1 modules in 38.26s (peak=1.24GiB); [LECK] ACCEPTED Conjectures.TriangleLogSaving.Lx3 (1j/1t, backoffs=0) wall=22.88s peak=1.26GiB axioms=['Classical.choice', 'Quot.sound', 'propext']"
     }
   ]
 }
