@@ -3,8 +3,8 @@
 
 [![Lean 4](https://img.shields.io/badge/Lean_4-v4.36.0-blue.svg)](https://github.com/leanprover/lean4/releases/tag/v4.36.0)
 [![Mathlib4](https://img.shields.io/badge/Mathlib4-fc4f59e5-4B8BBE.svg)](https://github.com/leanprover-community/mathlib4/commit/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)
-[![Accepted Theorems](https://img.shields.io/badge/Upstream_Accepted-5_Theorem(s)-brightgreen.svg)](verifications/VERIFICATION_RECEIPTS.json)
-[![Verified Modules](https://img.shields.io/badge/Lean_Modules-465_Files-success.svg)](lean/Conjectures/)
+[![Accepted Theorems](https://img.shields.io/badge/Upstream_Accepted-6_Theorem(s)-brightgreen.svg)](verifications/VERIFICATION_RECEIPTS.json)
+[![Verified Modules](https://img.shields.io/badge/Lean_Modules-494_Files-success.svg)](lean/Conjectures/)
 [![Kernel Axioms](https://img.shields.io/badge/Axioms-Standard_Lean_Only-purple.svg)](docs/TECHNICAL_ARCHITECTURE.md)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-orange.svg)](LICENSE)
 
@@ -18,9 +18,9 @@
 
 ## 1. Remote-Verified Theorems Ledger / 远端验收形式化定理总表
 
-- **Accepted Theorems / 已验收定理总数**: **5**
-- **Verified `.lean` Modules / 验证通过模块文件数**: **465** (`36.92 MiB`)
-- **Verified Benchmark Points / 远端结算总分**: **6,336 pts**
+- **Accepted Theorems / 已验收定理总数**: **6**
+- **Verified `.lean` Modules / 验证通过模块文件数**: **494** (`38.51 MiB`)
+- **Verified Benchmark Points / 远端结算总分**: **7,816 pts**
 - **Machine-Readable Audit Ledger / 机器可读核验凭证**: [`verifications/VERIFICATION_RECEIPTS.json`](verifications/VERIFICATION_RECEIPTS.json)
 
 | # | Task ID (`gap`) | Desk | Entry Module | Files (Size) | Points | Upstream Commit (`published_sha`) | Kernel Axioms | CI v4 Wall / Peak RSS |
@@ -30,17 +30,20 @@
 | 3 | `L-math-encyclopedia-bochner-riesz-three` | `math-encyclopedia` | `Conjectures.MathEncyclopedia.BochnerRieszThree` | 111 (10.10 MiB) | **1,222** | [`9e3f87d610`](https://github.com/Goldbach-Proofs/goldbach-proofs/commit/9e3f87d6102aed8f658f5da29495572fa60e336a) | `Classical.choice`, `Quot.sound`, `propext` | `958.41s` / `16.18GiB` |
 | 4 | `L-math-encyclopedia-kakeya-all-dimensions` | `math-encyclopedia` | `Conjectures.MathEncyclopedia.KakeyaAllDimensions` | 114 (10.35 MiB) | **1,207** | [`e21d6b6ccc`](https://github.com/Goldbach-Proofs/goldbach-proofs/commit/e21d6b6cccfe9968522c73da3d478f71516027ae) | `Classical.choice`, `Quot.sound`, `propext` | `977.92s` / `16.21GiB` |
 | 5 | `L-brownian-buried-points-frozen-targets` | `brownian-buried-points` | `Conjectures.BrownianBuriedPoints.FrozenTargets` | 8 (0.49 MiB) | **1,052** | [`691065e49c`](https://github.com/Goldbach-Proofs/goldbach-proofs/commit/691065e49c1291bd9dcf2167dbfa0e8fdde4711b) | `Classical.choice`, `Quot.sound`, `propext` | `62.59s compile + 29.88s replay` / `7.82GiB` |
+| 6 | `L-math-encyclopedia-cuboid-polynomial-two` | `math-encyclopedia` | `Conjectures.MathEncyclopedia.CuboidPolynomialTwo` | 29 (1.59 MiB) | **1,480** | [`9a63ad8107`](https://github.com/Goldbach-Proofs/goldbach-proofs/commit/9a63ad81071966b5bdbeba815a8e459ead16ba72) | `Classical.choice`, `Quot.sound`, `propext` | `213.99s compile + 36.51s replay` / `2.52GiB` |
 
 ### Domain Coverage / 覆盖数学领域
 
 **中文摘要**：
 - **10 阶正交表与相互正交拉丁方 (MOLS(10)) (`mols-ten`)**：1 项远端验收定理（共 121 个 `.lean` 模块，**1,633** 分）— `Conjectures.MolsTen.UuTargetKleinThree`。
 - **调和分析与几何测度论 (`math-encyclopedia`)**：3 项远端验收定理（共 336 个 `.lean` 模块，**3,651** 分）— `Conjectures.MathEncyclopedia.BochnerRieszHigher`, `Conjectures.MathEncyclopedia.BochnerRieszThree`, `Conjectures.MathEncyclopedia.KakeyaAllDimensions`。
+- **算术几何与代数数论（Sharipov 第二长方体多项式不可约性）(`math-encyclopedia`)**：1 项远端验收定理（共 29 个 `.lean` 模块 / 30,502 行，**1,480** 分，远端纯 `lean` 4 路并行编译仅 `213.99s` / 峰值 `1.45GiB` + `leck` 内核重放仅 `36.51s` / 峰值 `2.52GiB`）— `Conjectures.MathEncyclopedia.CuboidPolynomialTwo`（完全零 Magma、零外部公理自包含形式化：约化至亏格 2 曲线 $C$ 与亏格 5 曲线 $X$、四次域 $\mathbb{Q}[x]/(x^4+2x^3-1)$ PID 类数 1 与初等 2-Selmer 界、Kummer 曲面 8 次 Nullstellensatz 高度下降与 Mordell-Weil 有限生成、Cassels 核定理证明 $\operatorname{rank} J(\mathbb{Q})\le 1$，以及无奇点 3-进 Chabauty-Coleman 唯一性）。
 - **平面布朗运动与随机拓扑 (`brownian-buried-points`)**：1 项远端验收定理（共 8 个 `.lean` 模块 / 9,568 行，**1,052** 分，远端纯 `lean` 并行编译仅 `62.59s` + `leck` 4 路重放仅 `29.88s`）— `Conjectures.BrownianBuriedPoints.FrozenTargets`（通过 4 波前沿并行 DAG 整合 Peano-Menger 弧分离、Borel 可测性、格子边界不可分与首击杀时 Wiener 香肠估界，证明单侧未触概率为 $O(r^2)$、双侧未触为 $o(r^2)$）。
 
 **English Summary**:
 - **Order-10 Orthogonal Arrays / MOLS(10) (`mols-ten`)**: 1 upstream-accepted theorem(s) (121 `.lean` files, **1,633** pts) — `Conjectures.MolsTen.UuTargetKleinThree`.
 - **Harmonic Analysis & Geometric Measure Theory (`math-encyclopedia`)**: 3 upstream-accepted theorem(s) (336 `.lean` files, **3,651** pts) — `Conjectures.MathEncyclopedia.BochnerRieszHigher`, `Conjectures.MathEncyclopedia.BochnerRieszThree`, `Conjectures.MathEncyclopedia.KakeyaAllDimensions`.
+- **Arithmetic Geometry & Algebraic Number Theory (`math-encyclopedia`)**: 1 upstream-accepted theorem(s) (29 `.lean` files / 30,502 lines, **1,480** pts; remote 4-lane compile `213.99s` / `1.45GiB` + `leck` replay `36.51s` / `2.52GiB`) — `Conjectures.MathEncyclopedia.CuboidPolynomialTwo` (self-contained irreducibility of Sharipov's second cuboid polynomial via explicit 2-descent, class-number-1 quartic field, Kummer-surface degree-8 Nullstellensatz height descent, Cassels kernel, and singularity-free 3-adic Chabauty-Coleman).
 - **Planar Brownian Motion & Stochastic Topology (`brownian-buried-points`)**: 1 upstream-accepted theorem(s) (8 `.lean` files / 9,568 lines, **1,052** pts; remote pure-`lean` parallel compile `62.59s` + 4-lane `leck` replay `29.88s`) — `Conjectures.BrownianBuriedPoints.FrozenTargets`.
 
 ---

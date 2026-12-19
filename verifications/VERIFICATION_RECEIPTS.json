@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-12-18T22:13:09Z",
+  "generated_at_utc": "2026-12-19T01:19:33Z",
   "upstream_repository": "https://github.com/Goldbach-Proofs/goldbach-proofs",
   "lean_toolchain": "leanprover/lean4:v4.36.0",
   "mathlib_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
   "inclusion_policy": "Strictly state == 'accepted' with non-null upstream published_sha on main",
   "summary": {
-    "accepted_theorem_count": 5,
-    "total_lean_files": 465,
-    "total_lean_bytes": 38709732,
-    "total_points": 6336
+    "accepted_theorem_count": 6,
+    "total_lean_files": 494,
+    "total_lean_bytes": 40371488,
+    "total_points": 7816
   },
   "verified_theorems": [
     {
@@ -138,6 +138,33 @@
         "peak_memory": "7.82GiB"
       },
       "ci_summary": "[PHASE] COMPILED 8/8 modules in 62.59s (peak=2.58GiB); [LECK] ACCEPTED Conjectures.BrownianBuriedPoints.FrozenTargets (4j/1t, backoffs=0) wall=29.88s peak=7.82GiB axioms=['Classical.choice', 'Quot.sound', 'propext']"
+    },
+    {
+      "gap": "L-math-encyclopedia-cuboid-polynomial-two",
+      "problem": "math-encyclopedia",
+      "module": "Conjectures.MathEncyclopedia.CuboidPolynomialTwo",
+      "entry_file": "lean/Conjectures/MathEncyclopedia/CuboidPolynomialTwo.lean",
+      "file_count": 29,
+      "total_bytes": 1661756,
+      "bundle_sha256": "7e0e13db244c2914a37550e04fdf54e3a2ca06c08139f385b876a19b379a6672",
+      "points": 1480,
+      "submission_id": "ed1eb9af1ad4496af9169a1cc53ce93fcb5670bc",
+      "published_sha": "9a63ad81071966b5bdbeba815a8e459ead16ba72",
+      "upstream_commit_url": "https://github.com/Goldbach-Proofs/goldbach-proofs/commit/9a63ad81071966b5bdbeba815a8e459ead16ba72",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compile_profile": {
+        "toolchain": "leanprover/lean4:v4.36.0",
+        "schedule": "4j/1t, backoffs=0",
+        "compile_wall_time": "213.99s",
+        "compile_peak_memory": "1.45GiB",
+        "wall_time": "36.51s",
+        "peak_memory": "2.52GiB"
+      },
+      "ci_summary": "[PHASE] COMPILED 29/29 modules in 213.99s (peak=1.45GiB); [LECK] ACCEPTED Conjectures.MathEncyclopedia.CuboidPolynomialTwo (4j/1t, backoffs=0) wall=36.51s peak=2.52GiB axioms=['Classical.choice', 'Quot.sound', 'propext']"
     }
   ]
 }
